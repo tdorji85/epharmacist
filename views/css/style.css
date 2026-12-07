@@ -225,6 +225,11 @@ img {
   margin-bottom: 1rem;
 }
 
+.card__icon svg {
+  width: 26px;
+  height: 26px;
+}
+
 .card__title {
   font-size: 1.05rem;
   margin-bottom: 0.4rem;
