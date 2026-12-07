@@ -1,12 +1,13 @@
 # E-Pharmacist - Docker Compose for Development
 # Usage: docker-compose up --build
-
-version: '3.9'
+# If node_modules seems stale after changing dependencies:
+#   docker-compose up --build -V   (-V re-creates the node_modules volume)
 
 services:
   app:
     build: .
     container_name: epharmacist-app
+    restart: unless-stopped
     ports:
       - "${PORT:-4001}:4001"
     volumes:
@@ -16,11 +17,9 @@ services:
       - .env.docker
     environment:
       - DATABASE_LOCAL=mongodb://mongo:27017/epharmacist
-      - DATABASE_PASSWORD=epharmacist
       - NODE_ENV=development
     depends_on:
       - mongo
-    command: npm run start
 
   mongo:
     image: mongo:7
@@ -30,9 +29,6 @@ services:
       - "27017:27017"
     volumes:
       - epharmacist-data:/data/db
-    environment:
-      - MONGO_INIT_ROOT_USERNAME=root
-      - MONGO_INIT_ROOT_PASSWORD=examplepassword
 
 volumes:
   epharmacist-data:
