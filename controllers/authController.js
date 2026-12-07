@@ -137,7 +137,15 @@ exports.protect = catchAsync(async (req, res, next) => {
   }
 
   // 2) Verify token (check it wasn't manipulated / hasn't expired)
-  const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+  // Defect D-5 fix: jwt.verify throws JsonWebTokenError / TokenExpiredError.
+  // catchAsync used to turn those into a 500 "Something went very wrong!".
+  // A bad token is a client problem, so we catch it here and send 401.
+  let decoded;
+  try {
+    decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
+  } catch (err) {
+    return next(new AppError('Invalid token. Please log in again!', 401));
+  }
 
   // 3) Check if user still exists
   const currentUser = await User.findById(decoded.id);
@@ -152,3 +160,19 @@ exports.protect = catchAsync(async (req, res, next) => {
   res.locals.user = currentUser;
   next();
 });
+
+// ---------------------------------------------------------------------------
+// restrictTo: Authorization - only allow certain roles to access routes
+// Practical 9: Only 'sme' can create/update/delete news
+// ---------------------------------------------------------------------------
+exports.restrictTo = (...roles) => {
+  return (req, res, next) => {
+    // If roles are not provided or user is not logged in, reject
+    if (!req.user || !roles.includes(req.user.role)) {
+      return next(
+        new AppError('You do not have permission to perform this action', 403)
+      );
+    }
+    next();
+  };
+};

@@ -32,6 +32,7 @@ app.use(express.static(path.join(__dirname, 'views')));
 
 // Register routes
 app.use('/api/v1/users', require('./routes/userRoutes'));
+app.use('/api/v1/news', require('./routes/newsRoutes'));
 app.use('/', require('./routes/viewRoutes'));
 
 // 404 handler for unknown routes
