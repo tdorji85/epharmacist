@@ -24,19 +24,20 @@
   },
   "devDependencies": {
     "jest": "^29.7.0",
+    "mongodb-memory-server": "^11.4.0",
     "nodemon": "^3.1.4",
     "supertest": "^6.3.4"
   },
   "jest": {
     "testEnvironment": "node",
-    "setupFiles": [
-      "./tests/setup.js"
-    ],
     "collectCoverageFrom": [
       "controllers/newsFeedsController.js",
       "controllers/authController.js",
       "models/newsModel.js",
       "routes/newsRoutes.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
     ]
   }
 }

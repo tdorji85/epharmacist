@@ -1,19 +1,25 @@
 // tests/unit/newsModel.test.js
-// Practical 10: Unit tests for NewsFeed model validation
+// Practical 10: Unit and integration tests for NewsFeed model validation
+// Uses mongodb-memory-server for in-memory database
 
 const mongoose = require('mongoose');
+const { MongoMemoryServer } = require('mongodb-memory-server');
 const NewsFeed = require('../../models/newsModel');
 const User = require('../../models/userModel');
 
 describe('NewsModel Schema Validation', () => {
+  let mongoServer;
+
   beforeAll(async () => {
-    const testDb = 'mongodb://127.0.0.1:27017/epharmacist_test';
-    await mongoose.connect(testDb);
+    mongoServer = await MongoMemoryServer.create();
+    const mongoUri = mongoServer.getUri();
+    await mongoose.connect(mongoUri);
   });
 
   afterAll(async () => {
     await mongoose.connection.db.dropDatabase();
     await mongoose.disconnect();
+    await mongoServer.stop();
   });
 
   beforeEach(async () => {
@@ -146,14 +152,9 @@ describe('NewsModel query middleware (populate user)', () => {
 
   beforeAll(async () => {
     if (mongoose.connection.readyState === 0) {
-      await mongoose.connect('mongodb://127.0.0.1:27017/epharmacist_test');
-    }
-  });
-
-  afterAll(async () => {
-    if (mongoose.connection.readyState !== 0) {
-      await mongoose.connection.db.dropDatabase();
-      await mongoose.disconnect();
+      const mongoServer = await MongoMemoryServer.create();
+      const mongoUri = mongoServer.getUri();
+      await mongoose.connect(mongoUri);
     }
   });
 

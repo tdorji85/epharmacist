@@ -17,10 +17,7 @@ const database = process.env.DATABASE
   ? process.env.DATABASE.replace('<PASSWORD>', process.env.DATABASE_PASSWORD)
   : process.env.DATABASE_LOCAL;
 
-mongoose.connect(database, {
-  useNewUrlParser: true,
-  autoIndex: true,
-})
+mongoose.connect(database)
   .then(() => console.log('DB connection successful!'))
   .catch((err) =>
     console.error(`DB connection failed: ${err.message}. Retrying in 5s...`)

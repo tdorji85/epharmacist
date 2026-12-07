@@ -1,0 +1,38 @@
+# E-Pharmacist - Docker Compose for Development
+# Usage: docker-compose up --build
+
+version: '3.9'
+
+services:
+  app:
+    build: .
+    container_name: epharmacist-app
+    ports:
+      - "${PORT:-4001}:4001"
+    volumes:
+      - ./:/usr/src/app
+      - /usr/src/app/node_modules
+    env_file:
+      - .env.docker
+    environment:
+      - DATABASE_LOCAL=mongodb://mongo:27017/epharmacist
+      - DATABASE_PASSWORD=epharmacist
+      - NODE_ENV=development
+    depends_on:
+      - mongo
+    command: npm run start
+
+  mongo:
+    image: mongo:7
+    container_name: epharmacist-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - epharmacist-data:/data/db
+    environment:
+      - MONGO_INIT_ROOT_USERNAME=root
+      - MONGO_INIT_ROOT_PASSWORD=examplepassword
+
+volumes:
+  epharmacist-data:

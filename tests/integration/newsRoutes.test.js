@@ -3,6 +3,13 @@
 // Tests routes, protect, restrictTo, and controller together via Supertest
 // The models are mocked so MongoDB is never touched (except for DB sync tests).
 
+// Set up test environment variables BEFORE any imports
+process.env.JWT_SECRET = 'test-secret-key-for-jest-testing-min-32-characters';
+process.env.JWT_EXPIRES_IN = '1d';
+process.env.JWT_COOKIE_EXPIRES_IN = '1';
+process.env.NODE_ENV = 'test';
+process.env.PORT = '4001';
+
 const request = require('supertest');
 const express = require('express');
 
