@@ -1,0 +1,925 @@
+SOURCE FILE: 3. Git Operations and Product Backlogs.docx.pdf
+============================================================
+
+CSF202 ​
+ 
+Practical III 
+ 
+Setting Up GitLab Account and Creating Product Backlogs in jaggle.ai of the Project 
+ 
+ 
+OVERVIEW & PURPOSE 
+The purpose of this practice is to set up the git repository and the client for our project. The practical will cover the 
+basic operations of using and managing source control using Git and jaggle.ai to manage your project. 
+Content 
+ 
+OVERVIEW & PURPOSE​
+1 
+Content​
+1 
+Preparation​
+3 
+SSH Key Setup​
+3 
+Git Global Setup​
+7 
+Git: Clone The Git Repository​
+8 
+Git: Adding New File​
+8 
+Git: Committing Changes​
+9 
+Git: Pushing Changes​
+9 
+Git: Changing and Committing​
+10 
+Git: Checking out the history​
+11 
+1  ​
+ 
+
+CSF202 ​
+ 
+Scrum: Set PBIs in jaggle.ai​
+13 
+Scrum: Writing user stories in jaggle.ai​
+13 
+Task:​
+16 
+ 
+Preparation 
+1.​ Make sure you have Visual Studio Code installed. 
+2.​ Download and install the Git client​
+For those who have git installed in Windows, do an upgrade using git update-git-for-windows. 
+3.​ Once you have installed both, set the default terminal for VSCode to be Bash shell if not powershell should 
+be sufficient. 
+4.​ Create a directory for the project files. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2  ​
+ 
+
+CSF202 ​
+ 
+SSH Key Setup 
+An SSH key is an access credential for the SSH (secure shell) network protocol. This authenticated and encrypted 
+secure network protocol is used for remote communication between machines on an unsecured open network. You 
+can set the SSH keys to provide a reliable connection between the computer and GitLab. 
+SSH uses a pair of keys to initiate a secure handshake between remote parties. The key pair contains a public and 
+private key. The public key is like a "lock" and the private key as the "key". You give the public 'lock' to remote parties 
+to encrypt or 'lock' data. This data is then opened with the 'private' key which you hold in a secure place. 
+5.​ Note: Before generating ssh keygen, you need to have Git installed in your system.​
+For those who have git installed in Windows, do an upgrade using git update-git-for-windows. 
+6.​ To create SSH key, launch VSCode, open a Terminal and enter the command as shown below (Use your 
+developer GMail account for this):​
+$ssh-keygen -t ed25519 -C "YOUR EMAIL ADDRESS" 
+7.​ It will prompt for an​
+ 'Enter file in which to save the key (user folder>/id_rsa):',​
+ just type file name (preferred accept default) and press enter. ​
+Next a prompt to enter password shows​
+ 'Enter passphrase (empty for no passphrase):'. ​
+Enter some password and press enter. You will see the generated SSH key as shown in the below:​
+ 
+$ ssh-keygen -t ed25519 -C "YOUR EMAIL ADDRESS" 
+Generating public/private ed25519 key pair. 
+Enter file in which to save the key (/.ssh/id_rsa): gitlab_key 
+Enter passphrase (empty for no passphrase):  
+Enter same passphrase again:  
+Your identification has been saved in gitlab_key 
+Your public key has been saved in gitlab_key.pub 
+The key fingerprint is: 
+SHA256:abcdefgZa7W08Fk1234567F07654321mX322ABCDEFG @DESKTOPPC 
+The key's randomart image is: 
++--[ED25519 256]--+ 
+|                 | 
+|        .        | 
+|       . 0 0 .   | 
+|      .   o o E  | 
+3  ​
+ 
+
+CSF202 ​
+ 
+|     . .S. o +   | 
+|  = + @#@ = . +  | 
+| o.*** =pppo +   | 
+| oB.O. .* = o    | 
+|---B+..  +.*.    | 
++----[SHA256]-----+ 
+ 
+8.​ Now login to your GitLab account and click on the Settings option as shown below:​
+​
+ 
+9.​ To create an SSH key, click on the SSH keys tab at the left side of the menu as shown below.​
+4  ​
+ 
+
+CSF202 ​
+ 
+​
+ 
+Using Windows host, No Dockers 
+10.​ Now open up Windows Explorer and enter %HOMEPATH%\.ssh into the path, you will see the file with .pub 
+extension which was generated in the first step.​
+​
+ 
+ 
+ 
+5  ​
+ 
+
+CSF202 ​
+ 
+Using Dockers 
+ 
+11.​ Use Visual Studio Code to open the id_ed25519.pub in the path /home/node/.ssh/ as shown 
+below:​
+ 
+ 
+Entering the SSH key to Gitlab 
+12.​ Next open the <key>.pub [in our case is gitlab_key.pub] file, copy the SSH key and paste it in the highlighted 
+Key box as shown in the below:​
+ 
+13.​ Click on the Add Key to add the SSH key to GitLab. You will see the fingerprint (it is a short version of SSH 
+key), title and created date as shown below.​
+6  ​
+ 
+
+CSF202 ​
+ 
+ 
+14.​ [Source] To test whether your SSH key was added correctly, run the following command in your terminal 
+(replacing gitlab.com with your GitLab’s instance domain): 
+ssh -T git@gitlab.com 
+The first time you connect to GitLab via SSH, you should verify the authenticity of the GitLab host that you’re 
+connecting to. ​
+​
+For example, when connecting to GitLab.com, answer yes to add GitLab.com to the list of trusted hosts: 
+The authenticity of host 'gitlab.com (35.231.145.151)' can't be 
+established. 
+ECDSA key fingerprint is 
+SHA256:HbW3g8zUjNSksFbqTiUWPWg2Bq1x8xdGUrliXFzSnUw. 
+Are you sure you want to continue connecting (yes/no)? yes 
+Warning: Permanently added 'gitlab.com' (ECDSA) to the list of known 
+hosts. 
+Once added to the list of known hosts, you should validate the authenticity of GitLab’s host again. Run the 
+above command once more, and you should only receive a Welcome to GitLab, @username! Message.​
+If the welcome message doesn’t appear, you can troubleshoot the problem by running ssh in verbose mode 
+with the following command: 
+ssh -Tvvv git@gitlab.com 
+ 
+7  ​
+ 
+
+CSF202 ​
+ 
+Git Global Setup 
+15.​ Open up a bash terminal in VSCode and add Git username and email address to identify the author while 
+committing the information. Set the username by using the command as  
+$ git config --global user.name "USERNAME" 
+16.​ After entering user name, verify the entered user name with the below command: 
+$ git config --global user.name 
+17.​ Next, set the email address with the below command. 
+$ git config --global user.email "email_address@example.com" 
+18.​ You can verify the entered email address using: 
+$ git config --global user.email 
+19.​ Use the below command to check the entered information − 
+$ git config --global --list​
+ 
+Git: Clone The Git Repository 
+20.​ In order to clone a copy of the project, you will need the address of the repository. Goto the Project Overview 
+page as shown below. Click on the blue Clone button to show the address. Click on the copy icon to copy the 
+address.​
+ 
+8  ​
+ 
+
+CSF202 ​
+ 
+21.​ The next step is to clone the project repository to your local computer. There are 2 ways you can do this: 
+a.​ Using git commands in the git bash terminal or command prompt​
+ 
+git clone [clone address] 
+ 
+$ git clone git@gitlab.com:blockchain_devops/eth-stud-record.git 
+Cloning into 'eth-stud-record'... 
+remote: Enumerating objects: 3, done. 
+remote: Counting objects: 100% (3/3), done. 
+remote: Compressing objects: 100% (2/2), done. 
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 
+Receiving objects: 100% (3/3), done. 
+ 
+b.​ Visual Studio Code Built-in UI 
+22.​ In VSCode, press F1, enter “Git Clone”and hit enter. 
+ 
+23.​ Paste the url of the repository and click ok.​
+ 
+24.​ Select the folder to clone the project into. In our case clone it into ./workspace.​
+ 
+Upon completion of either of the cloning methods, open the project in a new window. 
+9  ​
+ 
+
+CSF202 ​
+ 
+For now, we will be using the git command so that when you are faced with a system without VSCode, you 
+can still manage your git effectively.​
+​
+In the bash terminal in VSCode and cd to a new directory that you have prepared for cloning. 
+Git: Adding New File 
+25.​ Now go to your newly created directory and type the below command 
+$ cd [YOUR DIRECTORY] 
+$ touch README.md 
+The above command creates a README.md file in which you can put the information about your folder. 
+26.​ Add the README.md file to your created directory by using the below command 
+$ git add README.md 
+Git: Committing Changes 
+27.​ Store the changes to the repository along with the log message as shown below 
+$ git commit -m "add README" 
+The flag -m is used for adding a message on the commit. 
+Git: Pushing Changes 
+28.​ Push the commits to the remote repository which are made on the local branch. 
+$ git push -u origin main  
+The below image depicts the usage of above commands in pushing the commits to remote repository 
+ 
+root ➜ /workspace/eth-stud-record (main) $ git push -u origin main 
+Enumerating objects: 4, done. 
+Counting objects: 100% (4/4), done. 
+Delta compression using up to 16 threads 
+Compressing objects: 100% (2/2), done. 
+Writing objects: 100% (3/3), 268 bytes | 24.00 KiB/s, done. 
+Total 3 (delta 0), reused 0 (delta 0) 
+10  ​
+ 
+
+CSF202 ​
+ 
+To gitlab.com:blockchain_devops/eth-stud-record.git 
+   155420d..30c3997  main -> main 
+ 
+ 
+$ git clone git@gitlab.com:devops331/devoppractical.git 
+Cloning into 'devoppractical'... 
+warning: You appear to have cloned an empty repository. 
+$ cd devoppractical 
+$ touch README.md 
+$ git add README.md 
+$ git commit -m "add README" 
+[master (root-commit) 871a015] add README        
+ 1 file changed, 0 insertions(+), 0 deletions(-) 
+ create mode 100644 README.md 
+$ git push -u origin master 
+Enumerating objects: 3, done. 
+Counting objects: 100% (3/3), done. 
+Writing objects: 100% (3/3), 219 bytes | 43.00 KiB/s, done. 
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0        
+To gitlab.com:devops331/devoppractical.git 
+ * [new branch]      master -> master 
+Branch 'master' set up to track remote branch 'master' from 'origin'. 
+$  
+29.​ Use VSCode to open up the folder that you have just created. Rightfully the VSCode will autodetect that this 
+is a clone from the repository and establish a link to gitlab as shown below.​
+ 
+30.​ Similarly, if you go to your GitLab project repository, you will see the new file that has been created.
+11  ​
+ 
+
+CSF202 ​
+ 
+ 
+Git: Changing and Committing 
+31.​ Open up the README.ME file in VSCODE and add the following:​
+ 
+# README 
+This project aim to right product, with incremental and frequent 
+delivery of small chunks of functionality, through small 
+cross-functional self-organizing teams, enabling frequent customer 
+feedback and course correction as needed. 
+ 
+1. Scrum methodology 
+1. Constant customer feedback 
+ 
+32.​ Add and commit the file with the message : “Add Project Aim to README” and update the server.​
+ 
+$ git add . 
+$ git commit -m "Add Project Aim to README" 
+$ git push origin main 
+33.​ If you go to your GitLab project repository, you will see the modified file in the repository. 
+12  ​
+ 
+
+CSF202 ​
+ 
+Git: Checking out the history 
+34.​ There are many ways to check out the history of all the activities in the repository. One of the way is to use:​
+ 
+git log 
+git log --oneline 
+Output​
+ 
+$ git log 
+commit 9a0854556145ba74b1a26d7b74a50acc91e7e0a5 (HEAD -> master, 
+origin/master) 
+Author: Ronnie <developer.soc.sp@gmail.com> 
+Date:   Mon Oct 5 00:50:41 2020 +0800 
+ 
+    Add Project Aim to README 
+ 
+commit 871a015a67e13a55c795376ef819df41c899f363 
+Author: Ronnie <developer.soc.sp@gmail.com> 
+Date:   Sun Oct 4 22:34:58 2020 +0800 
+ 
+    add README 
+$ git log --oneline 
+9a08545 (HEAD -> master, origin/master) Add Project Aim to README 
+871a015 add README 
+35.​ The output from above is lengthy and difficult to see. Here, we will config a more professional version of the 
+log. Enter the following in the terminal to bring up the gitconfig.cfg file. This is the configuration file for git. 
+Add a new alias as shown.​
+git config --global --edit​
+ 
+[core] 
+    editor = \"C:\\Programs\\Microsoft VS Code\\Code.exe\" 
+--wait 
+ 
+[alias] 
+lg1 = log --graph --abbrev-commit --decorate --format=format:'%C(bold 
+blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) 
+%C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all 
+ 
+13  ​
+ 
+
+CSF202 ​
+ 
+lg2 = log --graph --abbrev-commit --decorate --format=format:'%C(bold 
+blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold 
+green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          
+%C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all 
+ 
+lg = !"git lg1" 
+Close the file to commit the changes and now try using the following command.​
+git lg​
+git lg2 
+output 
+$ git lg 
+* 9a08545 - (5 hours ago) Add Project Aim to README - Ronnie (HEAD -> 
+master, origin/master) 
+* 871a015 - (7 hours ago) add README - Ronnie 
+$ git lg2 
+* 9a08545 - Mon, 5 Oct 2020 00:50:41 +0800 (5 hours ago) (HEAD -> 
+master, origin/master) 
+|           Add Project Aim to README - Ronnie 
+* 871a015 - Sun, 4 Oct 2020 22:34:58 +0800 (7 hours ago) 
+            add README - Ronnie 
+ 
+Git: Creating a Feature Branch 
+Branch is an independent line and part of the development process. Branches can be used in the following manner: 
+●​ Fixing problem. You would want to create an independent branch to fix the code without messing with the 
+current master branch which could be released. 
+●​ Creating a new feature. You may wish to create a new feature without introducing it to the master branch 
+while you are still working on it. 
+●​ Versioning. You can use different branches to store different versions of your application. 
+36.​ Let’s say you are going to work on another feature of your project and you do not wish to mess with the 
+master branch. So let's create a new branch called config-branch. 
+ 
+37.​ 
+$ git branch config-branch 
+14  ​
+ 
+
+CSF202 ​
+ 
+$ git checkout config-branch 
+Switched to branch 'config-branch' 
+38.​ Note that when you check out the branch, the icon at the left bottom of VSCode will change as well.​
+​
+You can also check which branch you are currently on using​
+ 
+$ git branch 
+* config-branch 
+  master 
+$ 
+39.​ You can also switch between the branches you are currently on using​
+ 
+$ git checkout master 
+Switched to branch 'master' 
+Your branch is up to date with 'origin/master'. 
+$ git branch 
+  config-branch 
+* master 
+$  
+ 
+40.​ Now let’s create a file called .gitignore in the root of the folder.​
+ 
+$ git checkout config-branch 
+Switched to branch 'config-branch' 
+$ touch .gitignore 
+$ 
+15  ​
+ 
+
+CSF202 ​
+ 
+You will see that the new file is added to the files in VSCode.​
+ 
+41.​ Now let's check the git status​
+ 
+$ git status 
+On branch config-branch 
+Untracked files: 
+  (use "git add <file>..." to include in what will be committed) 
+        .gitignore 
+ 
+nothing added to commit but untracked files present (use "git add" to track) 
+$ 
+ 
+It says on the config branch, there is an untracked file. To resolve this, we add the file and check the status 
+again. 
+$ git add .​
+$ git status 
+On branch config-branch 
+Changes to be committed: 
+  (use "git restore --staged <file>..." to unstage) 
+        new file:   .gitignore 
+ 
+To commit to the origin (repo), we use commit. 
+16  ​
+ 
+
+CSF202 ​
+ 
+$ git commit -m "Added Config Branch and .gitignore" 
+[config-branch 1967326] Added Config Branch and .gitignore 
+ 1 file changed, 0 insertions(+), 0 deletions(-) 
+ create mode 100644 .gitignore 
+$ git status 
+On branch config-branch 
+nothing to commit, working tree clean 
+ 
+$ git push 
+fatal: The current branch config-branch has no upstream branch. 
+To push the current branch and set the remote as upstream, use 
+ 
+    git push --set-upstream origin config-branch 
+ 
+Note that when we push there is an error. This is because there are currently no branches created at the 
+origin. Let’s use the suggested command to push to the origin. 
+$ git push --set-upstream origin config-branch 
+Enumerating objects: 4, done. 
+Counting objects: 100% (4/4), done. 
+Delta compression using up to 8 threads 
+Compressing objects: 100% (2/2), done. 
+Writing objects: 100% (3/3), 334 bytes | 27.00 KiB/s, done. 
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 
+remote:  
+remote: To create a merge request for config-branch, visit: 
+remote:   
+https://gitlab.com/devops331/devoppractical/-/merge_requests/new?merge_request%5Bsource_branch
+%5D=config-branch 
+remote: 
+To gitlab.com:devops331/devoppractical.git 
+ * [new branch]      config-branch -> config-branch 
+Branch 'config-branch' set up to track remote branch 'config-branch' from 'origin'. 
+ 
+Now go to GitLab repo and verify that the branch and files are in.​
+17  ​
+ 
+
+CSF202 ​
+ 
+ 
+ Changes to gitignore 
+42.​ Now make some changes to the gitignore file. A .gitignore file is a plain text file where each line contains a 
+pattern for files/directories to ignore. In this case we will place the following types of files to be ignored by 
+git during pushing. 
+Add the following to  .gitignore file 
+*.pyc 
+*.pem 
+*.pub 
+*.tar.gz 
+*.zip 
+*.sql 
+*.db 
+secrets.txt 
+./tmp 
+./build/* 
+.idea/* 
+.idea 
+env 
+venv 
+.vscode 
+__pycache__ 
+database.db 
+.gitignore 
+18  ​
+ 
+
+CSF202 ​
+ 
+Commit and push the file.​
+ 
+$ git add . 
+$ git commit -m "Update .gitignore" 
+... 
+$ git push 
+ 
+Git: Merging a Feature Branch 
+Here we are going to merge the config-branch into the main branch. But before we do that we are going to simulate 
+that someone actually changed the README.md file while we are creating our feature. 
+43.​ Go to GitLab repo and web edit the following changes to the README.md file.  
+ 
+44.​ Go back to VSCode, and try to merge the branch. The process is as follows: 
+19  ​
+ 
+
+CSF202 ​
+ 
+a.​ Switch to the master/main  branch 
+b.​ Pull and update the main branch 
+c.​ Merge the new branch into master (Must be in master branch to merge) 
+ 
+$ git checkout master 
+Switched to branch 'master' 
+Your branch is behind 'origin/master' by 1 commit, and can be 
+fast-forwarded. 
+  (use "git pull" to update your local branch) 
+$ git branch 
+  config-branch 
+* master 
+ 
+$ git pull origin master 
+From gitlab.com:devops331/devoppractical 
+ * branch            master     -> FETCH_HEAD 
+Merge made by the 'recursive' strategy. 
+ README.md | 2 ++ 
+ 1 file changed, 2 insertions(+) 
+ 
+$ git merge config-branch 
+Updating f919fec..84e8afb 
+Fast-forward 
+ .gitignore | 15 +++++++++++++++ 
+ README.md  |  2 ++ 
+ 2 files changed, 17 insertions(+) 
+ create mode 100644 .gitignore 
+45.​ Let visualise the whole process using git lg: 
+​
+ 
+Note illustration on the splitting and the merging of the branches. 
+20  ​
+ 
+
+CSF202 ​
+ 
+Scrum: Set PBIs in jaggle.ai  
+The product backlog is an ordered list of items. It is ordered in a way that maximizes the value of the product 
+delivered. Set PBIs for our project in jaggle.ai. 
+ 
+46.​ Create a new blank project and add sections as shown in Kanban. 
+ 
+21  ​
+ 
+
+CSF202 ​
+ 
+ 
+ 
+ 
+22  ​
+ 
+
+CSF202 ​
+ 
+ 
+ 
+ 
+ 
+Creating and managing the Product Backlog 
+The Product Backlog is an ordered list of everything that is needed in the product. Each product has its own unique 
+backlog. It is the only source of planned work for the product. The Product Backlog is a living artifact; it is constantly 
+in flux as requirements and market conditions change. 
+23  ​
+ 
+
+CSF202 ​
+ 
+​
+Source: https://learning.oreilly.com/api/v2/epubs/urn:orm:book:9781800205567/files/image/Figure_5.2_B16232.jpg  
+ 
+ 
+ 
+Creating Backlog items as user stories 
+The Scrum Guide refers to the Product Backlog as a generic list of items. It does not specify what these items should 
+be other than that they should have the attributes of a description, order, estimate, and value. The de facto standard 
+for representing such items is the user story. Not everyone can quite agree on an exact definition of a user story, but 
+the following is a widely accepted one: 
+ 
+A user story is a concise description of some required functionality told from the perspective of the person who needs 
+or desires it. 
+ 
+User stories may be written in many formats, but the most commonly used template is as follows: 
+ 
+As a <type of user>, I want <some goal> so that <I receive some benefit>. 
+ 
+Some examples of user stories are as follows: 
+24  ​
+ 
+
+CSF202 ​
+ 
+ 
+●​ As a vegetarian pizza buyer, I want to see only the vegetarian toppings so 
+that I can order a pizza without getting distracted by toppings I won't 
+choose. 
+●​ As a bank account holder, I want to see how much interest I earned in the 
+last year, so that I can decide whether to keep or change my account. 
+●​ As the marketing manager, I need to see what geographical locations our 
+system logins are from, so that I can understand our clients' demographics 
+better. 
+●​ As a displeased customer, I want to quickly, and easily, describe my issues 
+to the business so that I can have them rectified. 
+A typical Product Backlog will look as follows: 
+25  ​
+ 
+
+CSF202 ​
+ 
+​
+Source : https://learning.oreilly.com/api/v2/epubs/urn:orm:book:9781800205567/files/image/Figure_5.3_B16232.jpg  
+Scrum: Writing user stories in jaggle.ai 
+●​ In other SDLC models, requirements will be gathered in documents. 
+●​ In the Agile model, requirements will be gathered in terms of user stories. 
+●​ The team discusses with the product owner or customer the requirements and then the team divides the 
+work to be done in functional increments called user stories. 
+●​ To make these assumptions more tangible, user stories are written in the physical form on the index card or 
+sticky note on which brief descriptive sentences are written to remind them of their value. 
+●​ Nowadays, teams are writing user stories in the Agile jaggle.ai platform.   
+26  ​
+ 
+
+CSF202 ​
+ 
+●​ Each user story is expected to give once implemented a contribution to the value of the overall product 
+irrespective of the order of implementation.  
+Some of the well-known formulas used in creating user stories; 
+●​ Role-Action-Benefit Template  
+●​ INVEST Formula  
+●​ CCC Formula (Card, Conversation, Confirmation).  
+●​ Give-When and Then Formula. 
+ 
+Role-Action-Benefit Template 
+●​
+Most popular and recommended one. 
+●​
+Focuses on structuring the user stories. 
+●​
+Each user must have these three components. 
+ 
+As a <role>… I want to <action>… So That <benefit>… 
+●​
+This is the most commonly recommended template for teams and product owners starting to work with user 
+stories and product backlog items in general.  
+●​
+User stories are brief statements of functionality but told from the user’s perspective. 
+As a Role (Who want to accomplish something) 
+I want to Action (What they want to accomplish) 
+So that Benefit (Why they want to accomplish that thing) 
+ 
+Example:   As a bank customer,  
+   I want to withdraw money from an ATM,  
+   So that I am not constrained by opening hours or lines at the banks. 
+​
+Sample : https://www.mountaingoatsoftware.com/agile/scrum/scrum-tools/product-backlog/example  
+ 
+ 
+ 
+ 
+ 
+27  ​
+ 
+
+CSF202 ​
+ 
+Project Demo: E-Pharmacist 
+ 
+Problem statement:  
+ 
+Understanding Doctors’ prescription notes and forgetting to take your medicines on time is tedious and 
+challenging to keep track of. So, E-pharmacist provides the advantage of setting up the process and 
+reminders for taking the pills on time. It also advises on suitable medicines for the type of illness and the 
+type of medicines available. 
+  
+Project Title: E-Pharmacist: An online web portal that can set reminders, seek a medical opinion, and  
+update on recent medical news in Bhutan. 
+Aims: To ensure that the medicines prescribed to patients are suitable and advise patients about medicines, 
+including how to take them, what reactions may occur, and answer patients' questions. 
+Goals: To improve patients' health and safety. 
+Scope: Targets the people of Bhutan. 
+Objectives:  
+1.​ To suggest medicines according to their prescriptions.  
+2.​ To enhance patient safety. 
+3.​ Warn them to take pills on time. 
+4.​ To advise on suitable medicine for their illness. 
+5.​ To advise availability of drugs. 
+System Architecture Design and Technology Stacks (High Level Design) 
+To develop scalable web applications, we are going to use the collections of powerful technologies comprising of 
+backend, front-end, and database.  
+A tech stack is a combination of various technologies that are stacked one over the other to build an end-to-end 
+application. Tech stacks can be different for the front end and the back end. 
+ 
+28  ​
+ 
+
+CSF202 ​
+ 
+ 
+ 
+E-Pharmacists - PBIs with User Stories: 
+1.​ Account sign-up. 
+a.​ As a User (patients),​
+I want all my credentials to be encrypted​
+So that I can maintain privacy and security. 
+​
+[Sub-Tasks] 
+i.​
+Create ERD 
+ii.​
+Create User Models 
+iii.​
+Design UI for patient/care-giver Sign-Up and Login 
+iv.​
+Perform front-end form Validation 
+v.​
+Create User Models with roles 
+vi.​
+Taking Data from forms and inserting them into respective tables 
+vii.​
+Loading the stored data back into admin panels for verification 
+viii.​
+Encrypt the credentials of all the users 
+ 
+b.​ As a Pharmacist,​
+I want to show my authorized license with my profile​
+So that User can trust and rely on it. 
+​
+[Sub-Tasks] 
+29  ​
+ 
+
+CSF202 ​
+ 
+i.​
+Design UI for pharmacist Sign-Up and Login 
+ii.​
+Perform front-end form Validation 
+iii.​
+Create User Models with roles 
+iv.​
+Taking Data from forms and inserting them into respective tables 
+v.​
+Loading the stored data back into SME panels for verification 
+vi.​
+Encrypt the credentials of all the pharmacist and publish their license with the profile 
+ 
+ 
+c.​ As a Subject Matter Expert,​
+I verify the details of Pharmacists and display their licenses along with their profiles,​
+So that I can ensure that we have an accredited pharmacist whom users can trust.  
+​
+[Sub-Tasks] 
+ 
+i.​
+Design UI for subject matter experts  login. 
+ii.​
+Perform front-end form Validation 
+iii.​
+Create User Models with roles 
+iv.​
+Taking Data from forms and inserting them into respective tables 
+v.​
+SME checks the license of the Pharmacist and approve/ disapprove with the message 
+vi.​
+SME sends the approved Pharmacist to admin for the pharmacist privileges. 
+ 
+2.​ E-service. 
+a.​ As a User (caregiver/self-help),​
+I want to check and post for possible illnesses ​
+So that I can get advice from the pharmacist 
+​
+[Sub-Tasks] 
+i.​
+Design UI to post user's medical casualties. 
+ii.​
+Only the posted users and the pharmacist sees the posts  for privacy of info. 
+iii.​
+Cancel and submit button for each post should be implemented 
+ 
+b.​ As a Pharmacist,​
+I want to look at posts and possible illnesses​
+So that I can suggest over-the-counter drugs 
+​
+[Sub-Tasks] 
+i.​
+In the Pharmacist dashboard, she/he can view the post with notification. 
+ii.​
+Pharmacists can give advice to the post. 
+30  ​
+ 
+
+CSF202 ​
+ 
+ 
+3.​ Medical Reminder. 
+a.​ As a User (caregiver/self-help)​
+I want to get reminder​
+So that I don’t forget important reminders like Pills, Appointments, and tests.​
+[Sub-Tasks] 
+i.​
+Design UI for Setting reminders for the registered users only 
+ii.​
+Update the reminder setting once the date is set. 
+ 
+4.​ News feed. 
+a.​ As a User (caregiver/self-help),​
+I want to see a news feed​
+So that I get updates​
+[Sub-Tasks] 
+i.​
+Design UI for News Feed.  
+ii.​
+Nearby disease outbreaks and precautions will be displayed. 
+ 
+b.​ As a Subject Matter Expert,​
+I want to be able to review the news updates before they will be published,​
+So that I can provide trusted information on medical and drug myths.​
+[Sub-Tasks] 
+i.​
+Design UI to perform Crud operation of articles to be published. 
+ii.​
+Categorize the news into medical professionals and non-medical professionals. 
+iii.​
+SME publishes the news feed. 
+ 
+Setting up Product Backlog Item in jaggle.ai 
+47.​ Add Product Backlog Items Using User Stories as shown below. 
+31  ​
+ 
+
+CSF202 ​
+ 
+ 
+32  ​
+ 
+
+CSF202 ​
+ 
+48.​
+ 
+ 
+ 
+33  ​
+ 
+
+CSF202 ​
+ 
+ 
+ 
+General Timeline of the Project: Gantt Chart 
+49.​ It is also important to create a general timeline of the project to monitor the project. It basically helps in 
+visualising, planning, scheduling, and tracking the projects.  We have created the template for this project as 
+given below and you can also view the template:  
+https://tinyurl.com/3pvr9wtw  
+ 
+50.​ Use the template as an example to create a similar  Gantt chart in your jaggle.ai. 
+ 
+34  ​
+ 
+
+CSF202 ​
+ 
+ 
+ 
+ 
+Task:  
+51.​ Create a new repo for your project and all your team members. Make sure to add your lecturer as a 
+Maintainer in the repo. Guest role would not be able to view your repo. 
+52.​ Discover and develop PBIs for your project and place it in jaggle.ai. Share your project in jaggle.ai with your 
+lecturer. 
+53.​ Write user stories and any sub tasks for your project and place them in jaggle.ai. 
+ 
+~ End of Practical ~ 
+35  ​
+ 
+

@@ -1,0 +1,295 @@
+SOURCE FILE: 7. Practical 7_Sprint I Account SignUp_.docx.pdf
+============================================================
+
+CSF202 Agile Software Engineering Practice​
+ 
+Practical 6 
+ 
+Sprint I: Account SignUp 
+ 
+Prepared by Sonam Wangmo 
+ 
+OVERVIEW & PURPOSE 
+The purpose of this practical is to continue with the sprint I. The practical will cover the basic operations of using and 
+managing projects using jaggle.ai tool and implementing the remaining subtasks of PBI of Account SignUp page.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+ 
+ 
+Content 
+ 
+OVERVIEW & PURPOSE​
+1 
+Content​
+2 
+Preparation​
+3 
+Logging in Users with our API​
+3 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+ 
+ 
+Preparation 
+1.​ Run the docker container in the background. 
+2.​ We will continue our work in sprint-1-branch. Make sure you are in the same branch before proceeding. 
+ 
+Logging in Users with our API 
+Now it’s finally time to use the login API that we built in previous practicals. There is a ton of stuff to do here in order 
+to make the front-end interact with the back-end. We will allow users to log into our website by doing an HTTP 
+request, or an AJAX call. HTTP request to the login API endpoint will be used which was implemented before using the 
+data that the user provides in the login form that we have. Next, our API will send back a cookie which automatically 
+gets stored in the browser. Similarly, this cookie will automatically get sent back with each subsequent request.  
+ 
+Since we are doing HTTP requests in the browser, we will be working on the client side javaScript code.  
+ 
+3.​Let us go ahead and create a new file called login.js inside our js folder as given: 
+3  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+4.​ Start by adding an event listener listening for the submit event on our login form. Remember, our login form 
+has the form class and we will select the form element and listen for the submit event. We hope that you are 
+familiar with this kind of logic in client-side JavaScript.  
+ 
+Remember we are going to get the value of the email and password from the form using the id of the input 
+fields. We are also creating a new and separate function to handle the login using the login function taking 
+the email and password parameter. 
+4  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+ 
+5.​ Let us now create the login function. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+5  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+6.​ If the login is successful, we want to show the user with successful login message and else we want to show 
+an error message with the html elements. Hence it is important to create a function which does this 
+operation before we implement the login. Create a file called alert.js file inside the js folder like this and 
+implement the given code. Meanwhile, understand the code given. 
+ 
+ 
+ 
+ 
+7.​ Next, Include the login.js inside our login.html file as given below 
+ 
+8.​Let us continue with our login.js file. First thing we have to do is the HTTP request for the login. We will be 
+using the popular library called Axios [https://www.npmjs.com/package/axios ]. We will use the axios from 
+CDN without installing in our container[https://cdnjs.com/libraries/axios  ].  Next, place the axios CDN in our 
+login.html file as given below so that we can use it in the login.js file as it will be available in global scope.  
+6  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+9.​ Using axios, we can now start sending request to our end point as shown 
+ 
+10.​ Next, once the request is made, if the response is success, we want to show the success alert message and 
+redirect the page to the dashboard. We are implementing this in our code section: 
+7  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+11.​ If we get an error, we want to show alert message as well. Implement the given code. Try to check why we 
+are using err.response.data.message or err.message.
+8  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+  
+ 
+12.​ Next,  we will test whether the messages[error or success] are displayed or not. We will also check 
+redirection of login page once it is successful. 
+We have given an incorrect credentials here. Great! 
+ 
+ 
+ 
+9  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+With the correct credentials, it is showing us the message as well as redirecting it to the new page or or the 
+dashboard. 
+ 
+13.​ Now, Inside the login.js file, can you try to console log the res variable ? Notice what are the response values 
+we get and which one are we interested in. 
+14.​ As we already know that once the login is successful, the server will generate a token for us. As a client we 
+want to store the information related to the token in our browser. And the only solution that we have is to 
+store it as a cookie on the client side. Meanwhile, check whether you have cookies stored initially when you 
+load the page or not. 
+10  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+15.​ When you do the above step, you can see that we haven’t stored any cookie or information related to the 
+users when we logged in. However, it is very important to let the browser store the information about the 
+user on the client side as a cookie. Hence, we will store the information. 
+As given in the picture, we will use document.cookie to store the information related to the user and convert 
+it to JSON format.  
+11  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Check why we are taking the value of obj variable as res.data.data.user ? Hint[Image given] 
+12  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+16.​ We have successfully created cookie in our code implementation. Our next task is to check whether the 
+cookie gets stored in our browser or not. Login and check the browser. 
+ 
+Congratulations! We have stored our cookie on the client side. You also can go to developer tools and check 
+13  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+for the cookie. Remember to check whether our cookie is stored in JSON format or not. 
+​
+    
+ 
+17.​ We are done with storing the cookie and letting the users log into our application via an http request[axios] 
+to the API that we have created in the server side. Next, what we are going to do is the same for the signup 
+page.   
+18.​ To connect our signup page with the API, create a file called signup.js inside the js folder and implement the 
+code given below. 
+ 
+14  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+ 
+ 
+15  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+19.​
+Next, link the signup.js file to the signup.html page. Remember to include the CDN of axios library. 
+ 
+20.​ Now, we are ready to test our signup page. Initially fill up the signup form and give incorrect credentials in 
+passwords. You will get the error message. 
+ 
+21.​ Next, once the credentials and details are created, we will be able to get the successful message. 
+16  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+22.​ Now, check whether data that we signed up is inserted in the database or not. 
+ 
+Great! 👍👍👍 
+23.​ Now, we want to create or modify our dashboard.html based on certain condition. 
+a.​ First, if the user is not logged in, we want to have the dashboard.html page as given. 
+ 
+17  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+b.​ Second, if the user is logged in, we want to have the dashboard.html page as given.  
+ 
+24.​ With the cookie that we stored in our browser, we will be able to implement the given design. Understand 
+the code and implement it. Do not forget to test the functionality.  
+ 
+Important links:  
+https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie \ 
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse 
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify  
+Congratulation! You will be able to or view the design we initially wanted it in step 23. Remember to link the 
+dashboard.js file to dashboard.html file. 
+ 
+25.​ Next,  we will implement the logout button. Before linking it to the front end section, we will first create a 
+logout service in the authController.js file. Basically what we will be doing here is to reset the cookie to an 
+empty value to consider that the user is not logged in.  
+Understand and implement the code below 
+18  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+26.​ In step 24, we have already linked the logout functionality. Lets define the logout function in dashboard.js file 
+and make a http request to the logout API that we have created. 
+ 
+19  ​
+Practical VI v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Great! Logout section is working as per our needs. 
+ 
+1.​ As we implement the subtasks of our user stories for the epharmacist project, simultaneously you can work 
+on your subtasks of the user stories defined in sprint I. 
+~ End of Practical ~ 
+20  ​
+Practical VI v1.0 
+

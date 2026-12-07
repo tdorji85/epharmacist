@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Pharmacist - My profile</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar__container">
+      <a class="navbar__logo" href="/">
+        <img src="/img/logo.svg" alt="E-Pharmacist logo" />
+        <span><em>E-</em>Pharmacist</span>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="/">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="app">
+    <aside class="side-nav admin-nav js-admin-nav">
+      <!-- Populated by myprofile.js based on role -->
+      <h5 class="side-nav__heading">Menu</h5>
+      <ul class="side-nav__list">
+        <li><a href="/me">My Profile</a></li>
+        <li><a href="/">Dashboard</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <div class="content__box">
+        <h2>My profile</h2>
+        <img class="avatar js-avatar" src="/img/users/default.jpg" alt="User photo" />
+        <div class="form__group">
+          <span class="js-user-name">Loading...</span>
+        </div>
+      </div>
+
+      <div class="content__box">
+        <h2>Update your data</h2>
+        <form class="form form-user-data">
+          <div class="form__group">
+            <label class="form__label" for="name">Name</label>
+            <input class="form__input" id="name" type="text" name="name" required />
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="email">Email address</label>
+            <input class="form__input" id="email" type="email" name="email" required />
+          </div>
+          <div class="form__group file-upload">
+            <input
+              class="form__input file-upload__input"
+              type="file"
+              accept="image/*"
+              id="photo"
+              name="photo"
+            />
+            <label class="btn btn--small btn--outline" for="photo">
+              Choose new photo
+            </label>
+          </div>
+          <div class="form__actions">
+            <button class="btn btn--green" type="submit">Save settings</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="content__box">
+        <h2>Change your password</h2>
+        <form class="form form-user-password">
+          <div class="form__group">
+            <label class="form__label" for="password-current">Current password</label>
+            <input
+              class="form__input"
+              id="password-current"
+              type="password"
+              placeholder="••••••••"
+              required
+              minlength="8"
+            />
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="password">New password</label>
+            <input
+              class="form__input"
+              id="password"
+              type="password"
+              placeholder="••••••••"
+              required
+              minlength="8"
+            />
+          </div>
+          <div class="form__group">
+            <label class="form__label" for="password-confirm">Confirm password</label>
+            <input
+              class="form__input"
+              id="password-confirm"
+              type="password"
+              placeholder="••••••••"
+              required
+              minlength="8"
+            />
+          </div>
+          <div class="form__actions">
+            <button class="btn btn--small btn--green btn--save-password" type="submit">
+              Save password
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <button class="btn btn--outline js-logout" type="button">Log out</button>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+  <script type="module" src="/js/myprofile.js"></script>
+</body>
+</html>

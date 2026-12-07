@@ -1,0 +1,799 @@
+SOURCE FILE: 4. Practical 4 Sprint I Account SignUp.docx.pdf
+============================================================
+
+CSF202 Agile Software Engineering Practice​
+ 
+Practical 3 
+ 
+Sprint I: Account SignUp 
+ 
+Prepared by Sonam Wangmo 
+ 
+OVERVIEW & PURPOSE 
+The purpose of this practical is to start with the sprint I. The practical will cover the basic operations of using and 
+managing projects using Jaggle.ai tools and implementing the subtask of PBI of Account SignUp page.  
+ 
+ 
+×× 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+ 
+ 
+ 
+Content 
+ 
+OVERVIEW & PURPOSE​
+1 
+Content​
+2 
+Preparation​
+3 
+Scrum: Start a Sprint​
+3 
+Scrum: Assigning Task​
+4 
+ERD: Database Design​
+7 
+Git: Pulling Changes​
+14 
+Scrum: Update subtask list​
+15 
+Setting up Express​
+17 
+MVC Express App​
+23 
+Persistence Storage for the application​
+25 
+Setting Up the Database​
+28 
+Setting Up MongoDB Atlas​
+29 
+Getting the Connection String for MongoDB Atlas​
+34 
+Setting Up Dependencies for MongoDB​
+35 
+Creating an User Model​
+37 
+2  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Creating a New Feature Branch​
+37 
+Defining Schema​
+38 
+Creating Documents with Mongoose​
+39 
+Design UI for patient/care-giver Sign-Up and Login​
+42 
+Git: Pulling Changes​
+49 
+Appendix A: Set Up for Debugging​
+49 
+Setup Debugging For nodeJS​
+49 
+Starting the Debug Session​
+50 
+Port Forwarding​
+52 
+ 
+Preparation 
+1.​ Make sure you have Visual Studio Code installed. 
+2.​ Run the docker container in the background. 
+Scrum: Start a Sprint 
+From this point onwards, we will start a sprint for our project. Assuming we have completed our Sprint Planning 
+Meeting. Let's start a sprint by setting a new Milestone for our project. 
+1.​ Go to the Board section of the Jaggle.ai dashboard as shown. 
+3  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+2.​ Add three sections namely To Do, In Progress and Completed after the Product Backlog section to track your 
+progress. 
+4  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Scrum: Assigning Task 
+After the sprint planning meeting, the team should have decided on a Sprint Backlog. The Sprint Backlog consists of 
+all PBI to be completed for this sprint and everyone should have gotten the task assigned to them. In our exercise, you 
+will be doing all the tasks. 
+3.​ Goto to the Scrum Board and move all the PBI listed in the Sprint Product Backlog from Product Backlog to 
+To DO section as shown. Ensure that all the PBI has been assigned to you. 
+5  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+4.​ For each PBI set the due date for it as shown. 
+6  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+5.​ Let’s take the first PBI/user story ‘As a User (patients), I want all my credentials to be encrypted, So that I 
+can maintain privacy and security.’ into the Progress list. 
+ 
+Next, start with the first subtask ‘Create an entity relationship diagram of the web app’. 
+6.​ Goto your Scrum Board and open up the first PBI and note individual subtasks. 
+7  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ERD: Database Design 
+In this section, we will be using an external online tool to create a simple ERD for our web application. This tool is 
+called diagram.net and it will save directly into the GitLab repository. 
+7.​ Goto your Repository ➤Files to create a new directory called “Database” with the fields as shown. We need 
+to use this method to create empty folders so that they can be tracked by git. 
+8  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+8.​ Launch a new window in your browser and navigate to: https://app.diagrams.net/ . It will show you the 
+following: 
+9  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Select GitLab 
+9.​ This brings you to the next section 
+ 
+Select Create New Diagram 
+10.​ Here you will see more selection. Do the following: 
+a.​ Give a name for the design, try starting with the word “ERD” so in GitLab it is easier to identify the 
+file. 
+b.​ Select “Database” category. 
+10  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+c.​ Choose the template as shown below. 
+d.​ Click Create for the new diagram 
+ 
+11.​ If this is the first time you are using GitLab for storing diagram.net, you will need to authorise it so that file 
+can be saved in your GitLab. 
+ 
+11  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+12.​ Next, you need to sign into GitLab. Use your developer GMail (google account) to sign in as shown below. 
+12  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+13  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Enter your credential to proceed. 
+13.​ The next screen shows you the folder that you can save the file to. 
+ 
+14.​
+Select the current project and Database folder to proceed. Click OK 
+14  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+15.​ Accept default commit message. Click OK 
+ 
+16.​ Based on the template created, modify the ERD to the one shown below. 
+15  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+  
+17.​ Once you have finished, click on Save and commit using the default message.  Click OK 
+ 
+16  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Git: Pulling Changes 
+Git is a collaborative tool. When you are working with git, there is a high chance your team members or even yourself 
+can add and commit files into the repository from another location.  
+Here, we have simulated such changes by creating the database file for the project from an external party. Note that 
+our local repository has not been updated yet. Let’s pull the changes from the origin repo (GitLab).  
+18.​ In your VSCode terminal, use the command: 
+ 
+ 
+17  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Scrum: Update subtask list 
+19.​ Once you have completed this ERD task, go to the Scrum Board, open the PBI associated with this and mark 
+the completion of the Database task as shown below: 
+ 
+18  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+   
+20.​ Design a new database schema that meets your project requirements and commit as per the steps shown 
+above in your Gitlab repository. Update your Scrum Board in Jaggle.ai when you are done. 
+Setting up Expre-ss  
+The purpose of this section is to configure the setup of Express Js and its basic routing folders. Express.js, is a 
+lightweight Node.js framework for creating web servers. Many other Node.js frameworks are built on top of Express.js. 
+This tells you how convenient and powerful it is. 
+21.​
+Before we begin, make sure you have Node.js installed on your computer. To check if you have Node.js 
+installed run this command in your terminal node -v 
+19  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+If you have Node.js installed it will return the version you have. 
+22.​ Next, run this command on the terminal npm init. After running this command you will have to answer 
+some questions, for the most part the answers to these questions are not very important. 
+ 
+20  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+23.​ After answering or skipping the questions a package.json file is going to be created. Below is an image of the 
+file. 
+ 
+21  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Note: The package.json file holds some basic information about your application as well as metadata about  
+your app. It will also manage all the dependencies of your application. Any additional package you install 
+using NPM (Node Package Manager) will be managed here as well. 
+24.​ Let’s install Express.js by running the following command in the terminal npm i express. 
+22  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+25.​ This will install the Express.js framework, refresh and you will  see a folder appear called node_modules, 
+do not edit this folder. This folder contains all the dependencies for Express.js and the dependencies of those 
+dependencies. 
+ 
+26.​ In addition, we want to install another package called nodemon as development dependency, meaning 
+that if our application ever goes into production this package will not be included. Run this command to 
+install nodemon npm i -D nodemon.  
+23  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+The purpose of this package is to watch for any changes in our files and restart the server instead of us 
+having to do that manually ourselves. 
+27.​ Now our package.json file looks like this: 
+24  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+On line 7, We added the script start which will use our nodemon package to watch our app.js file. 
+Therefore when we run the command npm start in the terminal this will start our nodemon package.  
+Lines 19–21 shows all the dependencies we have installed, in this case express.  
+Then lines 22–24 are the development dependencies in our case that point to nodemon.  
+28.​ Now that we have all the packages we need let’s start building our express server. Create a new file and 
+call it app.js, this is going to be the entry point for our application and also where in our case we are going to 
+25  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+write the bulk of our code. 
+ 
+29.​ Implement the code below in app.js file. In Node.js, app.js file is a javascript file that contains the express 
+app object.
+ 
+ 
+Line 1: We are bringing in the express framework and storing it in a constant. 
+Line 3: We are initializing the express framework and saving it into another constant. 
+Line 6: We are saving the port number of our server as a constant. In our case we are going to use 
+port number 4001. 
+Line 7: We use the built-in listen method and it expects at least one argument, which is the port 
+26  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+number that our is located. You can pass a callback function as a second argument to the listen 
+method, in this case, our function prints a log to the console indicating that the server is running 
+and showing  which port is used. 
+30.​ Now if you run npm start in your terminal you should see the message from line 7, that your server is 
+running and the port number in your terminal. Alternatively, if you have set up the debugging environment, 
+you can also press F5 to start the process. 
+ 
+At this moment you have a working express server. 
+MVC Express App 
+The purpose of this section is to build Web Servers that focus on reliability and making the development process 
+much simpler and easier since MVC composes the Web Server into three separate parts.  
+27  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+★​ MVC is simply a design or architectural pattern used in software engineering. While this isn’t a hard rule, but 
+this pattern helps developers focus on a particular aspect of their application, one step at a time. 
+★​ The main goal of MVC is to split large applications into specific sections that have their own individual 
+purpose. 
+★​ It also allows developers to logically structure applications in a secure way, which we will show in this 
+tutorial. But first, let’s break down what each aspect of the pattern provides. 
+ 
+31.​ Model: As the name implies, a model is a design or structure. In the case of MVC, the model determines how 
+a database is structured, defining a section of the application that interacts with the database. This is where 
+we will define the properties of a user that will be stored in our database. The controller accesses the 
+database through the model. You could say that the model is the heart of the application. 
+32.​ View: The view is where end users interact within the application. Simply put, this is where all the HTML 
+template files go. 
+33.​ Controller: The controller interacts with the model and serves the response and functionality to the view. 
+28  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+When an end user makes a request, it’s sent to the controller which interacts with the database. You can 
+think of the controller as a waiter in a restaurant that handles customers’ orders, which in this case is the 
+view. The waiter then goes to the kitchen, which is the model/database, and gets food to serve the 
+customers, which is the controller handling the request. 
+34.​ Now create three folders to represent MVC: models, views, and controllers. 
+ 
+Congratulations!! We are now set to do coding for the e-pharmacist web application.  
+Persistence Storage for the application 
+For database storage, we will be using mongodb.  
+mongodb: an overview 
+29  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+What is mongodb? 
+ 
+Difference between document structure and relational database: 
+30  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+We will be using mongoose. What is mongoose and why use it? 
+ 
+35.​ Next, we will create a server.js file because it is a good practice to have everything that is related to 
+express in one file and everything that is related to the server in another main file. Hence, our server.js file 
+will be our starting file where everything starts and it’s there when we listen to our server. 
+31  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+36.​ Take the server listen code from app.js to server.js. To use the app, export the app from app.js and import 
+using require module in server.js as shown: 
+ 
+ 
+Since, our starting point is server.js file, change the code in the package. json as shown:  
+32  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+after the code change, the server still works: 
+ 
+ 
+Setting Up the Database 
+There are 2 ways in which we can host our MongoDB database: 
+1.​ Local MongoDB database: One of the containers that we have created earlier in the setup 
+environment, enables us to use this database even when the internet is not available. 
+2.​MongoDB Atlas: This is a cloud based database that is a free tier. Your application is able to connect 
+it from anywhere since it is residing in the cloud. You can use this for production deployment. The 
+downside of using this in development is that it requires constant internet connectivity. 
+33  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+We will set up our database connectivity for both MongoDB Atlas as well as the Local one. 
+ Setting Up MongoDB Atlas 
+37.​ Setup with Atlas: To host our database, we’ll go to MongoDB Atlas, 
+register[https://www.mongodb.com/cloud/atlas/register ] if we haven’t already, create a new project if we 
+want, and create a new cluster. When we’ve done this, Atlas will display a 5-item “Get Started” checklist, but 
+we’ll shelve that for now and go at our own pace. Fill up the details or register using your developer gmail 
+account. 
+ 
+34  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+create a project with the name below in the mongodb atlas. 
+ 
+click Create project. 
+ 
+Click on “Build a Database” >> Free >> Create 
+Give username and then click Autogenerate Secure Password. Save the password for future use. 
+Then click on ‘ Create User’ 
+35  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Next, click on Add my current IP address to access the project. 
+ 
+click on finish and close. 
+36  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+You will receive the popup message given. 
+ 
+click on Connect section to connect the database with the Express App. 
+37  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+Getting the Connection String for MongoDB Atlas 
+38.​ Goto “Choose a connection method” tab and select “Connect Your Application.”​
+38  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+  
+39.​ Making sure we have Node.js selected as our driver, we’ll paste the connection string into our config.env file. 
+39  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Copy the connection string and paste it into the config.env file that you have created.  
+40.​ First we need to create and update our config.env file to include the mongoDB database URI address 
+that we will be creating. Insert the following into the config.env file. 
+ 
+Database_local will be used for using the local mongodb, and you can give any database name [in our case 
+we have given database name as ‘epharmacist’] .  
+Replace <password> to PASSWORD or 
+you can directly give the autogenerated password there. 
+Then add any database name “ / database name ?”.  In our case we have added ‘epharmacist’ as database 
+name for our mongodb cloud.  
+40  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Note that password is the password of our database and epharmacist is the database name.  
+DATABASE_PASSWORD is the password that you have auto generated while setting up the MongoDb atlast 
+database cloud. 
+Setting Up Dependencies for MongoDB 
+41.​ Next, we’ll install Mongoose from npm ( npm i mongoose). Mongoose, by the way, is simply a layer of 
+abstraction on top of MongoDB, the same way Express is a layer of abstraction on top of Node. 
+ 
+42.​ Tool like dotenv loads environment variables from a .env file that you create and adds them to the 
+process.env object that is made available to the application. Hence, let install dotenv tool [npm install 
+dotenv --save] 
+ 
+43.​ We’ll require Mongoose at the top of our JS file that starts the server and then invoke Mongoose’s connect() 
+method. We need to pass in our connection string, but before we do so, we’ll make sure it includes our 
+password: 
+41  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Creating an User Model 
+44.​ Now let’s start to complete the second subtask of the PBI ‘Create User Models with roles’. 
+Creating a New Feature Branch 
+45.​ First and foremost, we need to create a new feature branch in our git repository before we start to do our 
+development work. This is to ensure that whatever we do will not be affecting the source codes in the master 
+branch.​
+42  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+node ➜ /workspace/(master ✗) $ git branch 
+  config-branch 
+* master 
+node ➜ /workspace/(master ✗) $ git branch sprint-1-branch 
+node ➜ /workspace/(master ✗) $ git checkout sprint-1-branch 
+M       .gitignore 
+Switched to branch 'sprint-1-branch' 
+node ➜ /workspace/(sprint-1-branch ✗) $ 
+Once we have finished sprint 1, we will merge this branch back to the master main again. 
+46.​ ‘Models’ are what communicate directly to our database. So in our model folder, let’s create a 
+userModels.js file.  
+User model is representation of user in database. It defines the schema for a user and provides methods for 
+interacting with the database. 
+The library we use in Node.js for creating user models is Mongoose. Libraries provides an easy way to define 
+schemas and interact with databases. 
+Defining Schema 
+47.​ Schemas outline what our documents will look like. Note how we use native Javascript types: We can be a 
+little more specific by making our values into options objects: For the required key, we can simply put a 
+boolean or an array containing true and an error message, like [true, 'Please provide valid email']. 
+43  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+44  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Creating Documents with Mongoose 
+48.​ With our schema in place, we create a model. A model is analogous to a class in OOP.  
+45  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+46  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Remember to use npm to install the validator library and also import the UserModel so that it can create the 
+model in the MongoDB. 
+npm i validator 
+ 
+ 
+49.​ Congratulations, you have just completed another subtask under the first PBI! Mark as complete in the 
+scrum board as shown. 
+47  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+50.​ Finally, push your work in the git repository. 
+ 
+Design UI for patient/care-giver Sign-Up and Login 
+ 
+48  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+51.​ Now let’s start to complete the third subtask of the PBI, ‘Design UI for patient/care-giver Sign-Up and Login’.  
+ 
+52.​ For setting up the wireframe, we will use the same procedure as Sl No. 7 onwards.  At the root folder 
+create a folder called wireframes and follow the subsequent steps to create the wireframe. 
+step1:  
+ 
+step2: 
+49  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+step3: Launch a new window in your browser and navigate to: https://app.diagrams.net/. Since we already 
+logged in before, directly jump to create a new file. The given page will be displayed.  
+ 
+step4: Select the repo, branch and folder of your project 
+50  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+51  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+step5: Commit the changes with the default message. 
+52  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+53.​ Based on the template created, modify the wireframe to the one shown below. 
+ 
+ 
+53  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+54.​
+54  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Once you have finished, click on Save and commit using the default message 
+ 
+Git: Pulling Changes 
+Here, we have simulated such changes by creating the wireframe file for the project from an external party. Note that 
+our local repository has not been updated yet. Let’s pull the changes from the origin repo (GitLab).  
+55.​ In your VSCode terminal, use the command: 
+ 
+ 
+56.​ Create the wireframes for your application and place it in the repo. 
+Appendix A: Set Up for Debugging 
+57.​ It is important that you set up the proper debugging environment when you are doing development work. 
+This will help you to find out the problems that you are facing during coding as well as allow others to help 
+us in the troubleshooting process. Fortunately, the VSCode allows you to perform debugging tasks easily.​
+​
+For our project, we are using 2 different environments, one is the client side (browser) and the other is the 
+55  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+server side (nodeJS + Express). As such we need 2 debugging environments for our purpose. 
+Setup Debugging For nodeJS 
+58.​ Assuming that you have already set up your project and are ready to run your server application. Goto 
+Run ➢ Add Configuration.​
+ 
+59.​ Choose Node.js as the platform that you want to conduct debugging.​
+ 
+60.​ This will create a .vscode folder containing the configuration file called launch.json in the project folder. 
+The starting file for our project is app.js.​
+56  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Starting the Debug Session 
+61.​
+Now you are ready to launch your application in debugging mode. Go to Run ➢  Start Debugging (F5).​
+ 
+62.​ You should see 3 things in your VS Code: 
+a.​ The Debugging Toolbar should appear indicating that the application is currently running in debug 
+mode. 
+b.​ In the Debug console tab, you should see the console log indicating that the application is running 
+on port 4000. Note that the port number depends on what you set in your application. 
+c.​ The port forwarding tab indicates that there is 1 port forwarded. 
+57  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+​
+Sometimes, you can see the following message:​
+Click on Open in Browser to launch your application. You should see your application running. 
+Port Forwarding 
+If you do not get the above message, click on the port forwarding icon at the bottom of the VS Code as shown below. 
+You should see the port that is forwarded. If you do not see the port forwarding, chances are you will not be able to 
+navigate to the page that is running. Click on Add Port to add port 4000. Now go to your browser and you should see 
+your application running.​
+58  ​
+Practical III v1.0 
+ 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+~ End of Practical ~ 
+59  ​
+Practical III v1.0 
+ 
+

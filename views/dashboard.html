@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Pharmacist - Home</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar__container">
+      <div class="navbar__logo">
+        <img src="/img/logo.svg" alt="E-Pharmacist logo" />
+        <span><em>E-</em>Pharmacist</span>
+      </div>
+
+      <ul class="navbar__links">
+        <li><a href="/">Dashboard</a></li>
+        <!-- Populated by dashboard.js depending on login state -->
+        <li class="js-nav-links"></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">Your medicines, on time, every time.</h1>
+        <p class="hero__subtitle">
+          E-Pharmacist helps people of Bhutan keep track of prescriptions, get
+          reminders to take medicines on time, consult a verified pharmacist,
+          and stay updated with trusted health news.
+        </p>
+        <div class="hero__actions js-hero-actions">
+          <a class="btn btn--green" href="/signup">Create an account</a>
+          <a class="btn btn--outline" href="/login">Log in</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section__title">What E-Pharmacist does for you</h2>
+        <p class="section__intro">
+          A single portal to improve your health and safety.
+        </p>
+        <div class="grid">
+          <div class="card">
+            <div class="card__icon">📋</div>
+            <h3 class="card__title">E-Service</h3>
+            <p class="card__text">
+              Post your possible illness and get advice on suitable,
+              over-the-counter medicines from a verified pharmacist.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card__icon">⏰</div>
+            <h3 class="card__title">Medical Reminders</h3>
+            <p class="card__text">
+              Set reminders so you never miss a pill, appointment or test.
+            </p>
+          </div>
+          <div class="card">
+            <div class="card__icon">📰</div>
+            <h3 class="card__title">News Feed</h3>
+            <p class="card__text">
+              Stay informed with reviewed health news and nearby disease
+              outbreak precautions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__container">
+      <p>© E-Pharmacist - A project of CSF202 Agile Software Engineering.</p>
+      <p><a href="/signup">Get started</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,581 @@
+SOURCE FILE: 6. Practical6_Sprint I Account SignUp.docx.pdf
+============================================================
+
+CSF202 Agile Software Engineering Practice​
+ 
+ Practical 5 
+ 
+Sprint I: Account SignUp 
+ 
+Prepared by Sonam Wangmo 
+ 
+OVERVIEW & PURPOSE 
+The purpose of this practical is to continue with the sprint I. The practical will cover the basic 
+operations of using and managing projects using jaggle.ai tool and implementing the remaining 
+subtasks of PBI of Account SignUp page.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+Content 
+ 
+OVERVIEW & PURPOSE​
+1 
+Content​
+2 
+Preparation​
+3 
+Authentication and Authorization​
+3 
+JWT [JSON WEB TOKEN] authentication working​
+3 
+What a JWT Looks Like​
+4 
+How Signing and Verifying Works​
+5 
+Error Handling In Express​
+16 
+Logging in Users​
+17 
+Sending JWT Via Cookie​
+24 
+Building the Dashboard, Login Screen and Sign Up Screen​
+28 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Preparation 
+1.​ Run the docker container in the background. 
+2.​ We will continue our work in sprint-1-branch. Make sure you are in the same branch 
+before proceeding. 
+ 
+Authentication and Authorization 
+We will proceed with user authentication and authorization which means the whole work flow of 
+logging users in and allowing them to interact with certain protected resources that non-logged 
+in users cannot access. There are many authentication methods but the one we are going to use 
+is a very modern, simple and secure approach called Json Web Tokens or JWT. 
+Next, before implementing the code, we want to actually understand how authentication works 
+with Json Web Tokens.  
+JWT [JSON WEB TOKEN] authentication working 
+User logs into the application by making a post request with the username or email and the 
+password. The application then checks if the user exists and if the password is correct. If so, a 
+unique Json Web Token for that specific user is created using a secret string that is stored on a 
+server. Remember, JWT is actually a string. Next, the server sends the JWT back to the client 
+which will store it either in a cookie or in local storage and acts as a password to access the 
+protected parts of the application.  
+Each time a user wants to access a protected route, he sends his Json Web Token along with a 
+request. The app verifies whether the token is valid or not. If it is valid, the requested data will be 
+sent to the client else they will not be allowed to access the resources. 
+3  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+What a JWT Looks Like 
+3.​ The screenshot given is taken from the JWT debugger at jwt.io[ https://jwt.io/ ]. It is an 
+encoding string made up of three parts: 
+a.​ Header: Metadata about the token itself 
+a.​ Payload: Data that we can encode into the token. It can be any data that we want. 
+The more data that we want to encode here, the bigger the JWT.  
+Note: The above two parts are just the plain text that will get encoded, but not 
+encrypted. Hence anyone will be able to decode them and to read them. So we 
+cannot store any sensitive data in here.  
+b.​ Signature: The signature is created using the header, the payload and the secret 
+that is saved on the server. And this whole process is known as signing the Json 
+Web Token.  
+​
+4  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+How Signing and Verifying Works 
+4.​ The signing algorithm takes the header, the payload and the secret to create a unique 
+signature. Together with header, payload and the signature, it forms the JWT which then 
+gets sent to the client.  
+Next, once the server receives a JWT to grant access to a protected route, it needs to 
+verify it in order to determine if the user really is who he claims to be. In other words, it 
+will verify if no one changed the header and the payload data of the token. So again, this 
+verification step will check if no third party actually altered either the header or the 
+payload of the Json Web Token.  
+As for verification, once the JWT is received, the verification will take its header and 
+payload  and together with the secret that is still saved on the server, basically create a 
+test signature. But the original signature that was generated when the JWT was first 
+created is still in the token and that is the key for this verification. Now, all we have to do 
+is to compare the test signature with the original signature. 
+a.​ If the test signature is the same as the original signature, then it means that the 
+payload and the header have not been modified. Hence we can then authenticate 
+the user 
+b.​ Else if the two signatures are different then it means that someone has tampered 
+with the data. Usually by trying to change the payload. But that third party 
+manipulating the payload has no access to the secret. So they cannot sign the 
+5  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+JWT. So the original signature will never correspond to the manipulated data. 
+Therefore, the verification will always fail. 
+ 
+This is the key to making the whole system work. JWT is so simple and 
+extremely powerful. 
+5.​ We will do most of the user-related stuff like creating new users, login users in or 
+updating passwords in the authentication controller. So, all the stuff related to 
+authentication is not going to be in the user controller that we actually created before, 
+but instead we will create an authentication controller, authController.js.  
+ 
+6.​ First thing we need to do is import our user[user model].  
+ 
+ 
+6  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+7.​ Let us create and export our very first controller with the name signup. It will be an async 
+function because we are going to do some database operations. 
+ 
+ 
+ 
+8.​ In the next step, we will actually send that new user to the client which means a 
+response from the server. 
+7  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+FYI:  Express uses the 'app.use' function to take function arguments using the format 
+(req,res,next) as its parameters. 
+I.​
+req is the parameter representing the incoming request such that u can 
+access the incoming request object in any part of the function. 
+II.​
+res is the parameter representing the outgoing response parameter such 
+that u can use the response object anywhere in the function to send and 
+manipulate the response to the given request. 
+III.​
+next is a parameter representing the callback for the next function to be 
+called in the route. It is an optional parameter. You need not have it unless 
+you are going to call the upcoming function defined in the route. 
+9.​ Since we are using an async function, it is important to handle the errors using Exception 
+Handling (try-catch block).  
+8  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+10.​Now, we will implement the route so that the signUp handler can then get called. Open 
+the userRoutes.js and implement the following:  
+ 
+9  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+11.​Let's test our API in the Thunder Client. 
+ 
+ 
+Great! We have successfully created a user. Do Not forget to check your data in the 
+database. 
+Next, save the collection with the name Sign Up.  
+​
+10  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+12.​Install jsonwebtoken package to use in the authentication. 
+ 
+13.​As for documentation related to jsonWebToken, visit its homepage in github as well as 
+npm site 
+https://www.npmjs.com/package/jsonwebtoken  
+https://github.com/auth0/node-jsonwebtoken  
+The first function from this package that we are going to use with JWT is sign. Which is 
+basically to create a new token. The parameters that it takes are payload, key (which is 
+only stored in the server), and other options. 
+11  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+The second function is verify which will be used to verify when logging in the user. 
+ 
+14.​
+We will store the secret message in our configuration file, config.env, as it is a 
+perfect place to store this kind of secret data. Just like our database passwords.  You 
+can give any secret value but longer the better. The best encryption of the signature is to 
+use at least thirty two characters.  
+12  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+15.​Next, create a function to actually sign the Json Web Token as given in authController.js 
+file. 
+ 
+We also need to set the JWT_EXPIRES_IN variable in our configuration file. 
+JWT_EXPIRES_IN reflects the time when the JWT should expire. So this means that after 
+the time that we will pass in, the JSON Web Token is no longer going to be valid.  
+13  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+So, after 90 days, JWT will no longer be valid. 
+16.​Call the signToken function inside the signup function: [authControllers.js file] 
+ 
+ 
+ 
+ 
+14  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+17.​Now, let us try it out in the thunderclient. 
+ 
+ 
+Congratulations! We have created our first Json web token. All of us will have different 
+tokens as the secrets are not the same.  
+ 
+ 
+ 
+ 
+15  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Error Handling In Express 
+When we build an application, it is always better to have a good or robust error handling 
+strategy. Error handling is a really important aspect of any backend application. There are two 
+types of errors that can occur: operational errors and programming errors.  
+●​ Operational errors: Are the problems that we can predict and inevitably happen at some 
+point in the future. So we have to handle them in advance. They have nothing to do with the 
+bugs in our code. Instead they depend on the user or the system or the network 
+●​ Programming errors: Bugs that the developers introduce in the code. Example: Reading 
+properties of undefined variables, etc. 
+​
+ 
+​
+Express comes with error handling out of the box. All we need to do is write a global 
+express handling middleware which will then catch errors coming from all over the application. So, 
+no matter if it’s an error coming from a route handler, or a model validator or really, someplace else, 
+the goal is that all these errors end up in one central error handling middleware. Hence, we can 
+send a nice response back to the client, letting them know what happened.  Furthermore, the 
+beauty of having global error handling middleware is that it allows for a nice separation of 
+concerns. We don’t have to worry about error handling right in our business logic or our controllers, 
+or really anywhere in our application. We can simply send the errors down to the error handler, 
+which will then decide what to do with them next. 
+18.​First, we will create an error class inside the utils folders of our application.  
+16  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+19.​Next, we want to let all our AppError objects inherit from the built-in error. Hence we will 
+extend it from Error. 
+ 
+Try to understand the code above and implement it. Once done, we will use this AppError 
+class in our next codes.  
+  Logging in Users 
+In this section, we are going to implement the functionality of logging users in based on a given 
+password and email address.  
+20.​First thing first, create a login method inside the authController file. 
+ 
+use the try catch block to handle the errors. 
+17  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+21.​Subsequently, we can do these three things to login into the application 
+a.​ First, Check if email and password exist. [[authControllers.js file]] 
+ 
+ 
+b.​ Check if the user exist and the password is correct. 
+ 
+18  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Now, it's time to actually compare the passwords that we have in the database 
+with the one that the user just posted in. But how are we going to do that 
+because the password that we passed into the function is in plain text whereas 
+the password that we saved in the document is the encrypted one. We have the 
+bcrypt package that can help in generating the hashed password and compare an 
+original password.  
+We will implement the function that will help in comparing and we will do that in 
+user model file using bcrypt package 
+ 
+The instance method returns true or false depending on the 1 and 2 values. And 
+again, we cannot compare them manually because the candidatePassword is not 
+hashed as it is the original password coming from the user but the userPassword 
+is the hashed one. So, without the bcrypt.compare function, we would have no 
+way of comparing them and thanks to brcypt.compare. 
+ 
+ 
+19  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Next, we will call the function that we implemented in the userModel.js in the 
+authController file.  
+ 
+Here, we are sending the password entered and the user’s password to the 
+instance methods created to check whether the passwords are the same or not. 
+Then if the user doesn’t exist or the password is incorrect, we call next 
+middleware with the AppError. 
+Remember, we could have also implemented the above code for user and correct 
+separately. That is checking for the user and checking for the correct password. 
+But, we would give a potential attacker information as to whether the email or the 
+password is incorrect. So, we need to avoid such things while implementing the 
+authentication.  
+We also have a problem with the above mentioned code because if the user 
+doesn't exist then the user.correctPassword won’t be executed. So, we will move 
+the correct variable’s line as implemented below. 
+20  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+c.​ If everything is ok, send a token to the client. 
+Now, if everything is fine, we will generate the token from the user id and send the 
+successful response to the client. 
+21  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+22.​Finally, let us go ahead and try it out. Before testing, do not forget to link the login 
+functionality in the userRoutes as given below 
+ 
+​
+22  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+So, now we logged in into the application.  
+23  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Sending JWT Via Cookie 
+In this section, we are going to implement the cookie. As of right now, we are only sending the 
+token as a simple string in our JSON response. Here, we will send the Json Web Token as a 
+cookie so that the browser can then save it.  
+23.​Before the creation of cookie, we will first make our authController.js code in modular 
+form as given below 
+ 
+24  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+24.​Cookie is basically a small piece of text that a server can send to clients. When the client 
+receives a cookie, it will automatically store it and send it back along with all the future 
+requests to the same server. Next, as for creation and sending the cookie, we will 
+implement it in the createSendToken function of authController.js file.  
+First, create a JWT_COOKIE_EXPIRES_IN variable in config.env file 
+25  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Attach the cookie with the response object as given below. 
+ 
+Remember, with the property, httpOnly: true, cookie cannot be accessed by client side 
+scripting running in the user's browser. Preventing client-side scripting from accessing 
+cookie content may reduce the probability of a cross site scripting attack materializing 
+into a successful session hijack. The only work that the browser is going to do is to 
+basically receive the cookie, store it and then send it automatically along with every 
+request.  
+ 
+26  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+25.​Next, let us now actually test this.  
+ 
+ 
+Congratulations!! We have created our cookies which will be sent to the client to create 
+dynamic web pages. 
+ 
+ 
+ 
+ 
+ 
+27  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Building the Dashboard, Login Screen and Sign Up Screen 
+Finally, after we are done with the API creation, we are going to build our web pages to interact 
+with the API. As we already implemented the user resources like userController and userRoutes, 
+we are going to do the same for the view by creating a controller and routes for the views.  
+Basically creating a files where we can put all the routes and controller related to building the 
+dynamic website.  
+26.​Initially, create the files as below: 
+ 
+27.​Inside the view folder, create the files and folders listed below. 
+ 
+Here, we are creating the three html pages which will be used to show the dashboard, login 
+and signup. Furthermore, to store the css, images and js file, we have created the folder 
+css, img and js respectively. 
+ 
+28  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+28.​Next, inside the viewController, we are going to create methods which will serve the html 
+files that we have created.  
+ 
+understand and implement the code given above. 
+29.​In the viewRoutes file, we are going to create a route to link the viewController service. 
+Since we have done the same for userRoutes, try to understand the codes as they are 
+similar to the previous given explanation.  
+ 
+ 
+ 
+ 
+29  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+30.​ Now, we have set up the routes and controller for views. Next, import the path, 
+register the viewRoute in the app.js file as given below. 
+ 
+31.​To serve static files such as images, CSS files, and JavaScript files, use the 
+express.static built-in middleware function in Express. 
+The function signature is: 
+ 
+Hence, inside the app.js file, use the above mentioned middleware to serve the static 
+files. 
+​
+ 
+Congratulations!! We have finally configured the html files to be served as a response to the 
+client. Next, let us actually build the html files.  
+30  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+32.​Since all of you have the knowledge of html, css, bootstrap and javascript, the 
+explanation of each line of code won’t be done. Try to understand and implement the 
+code as we go on. First, we will create the dashboard.html and style.css file. We will 
+store all the styling codes in the style.css file.  
+ 
+33.​Inside the dashboard.html, implement the code given and also link the styles code in 
+style.css file. As for the logo file, take the logo from the VLE. 
+ 
+ 
+31  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+As for style.css, get all the css files which we are going to use in this project in the given 
+gitlab link : https://codepen.io/FullStackGCIT/pen/ZEoqBgB  
+34.​Now, test in the browser with the link given 
+ 
+Congratulations!! We are done setting up the dashboard for our project.  
+35.​Next, create the html file for login.html file 
+32  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Implement and understand the code above. Also, check its corresponding css style.  
+36.​Next, check whether it works in the browser or not using the route that we took on. 
+33  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+37.​Great!! Finally, we are going to do it for signup page. Understand and implement the code 
+below. Remember, we are also performing the validation together with the html file. 
+34  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+35  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+38.​Check in the browser, whether we get the same UI defined or not.  
+ 
+39.​Also, check whether the validation works or not by clicking the signup and login button. 
+ 
+36  ​
+Practical V v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+40.​Congratulations, you have just completed another subtask under the first PBI! Mark as 
+complete in the scrum board as shown. 
+ 
+ 
+1.​ As we implement the subtasks of our user stories for the epharmacist project, 
+simultaneously you can work on your subtasks of the user stories defined in sprint I. 
+~ End of Practical ~ 
+37  ​
+Practical V v1.0 
+

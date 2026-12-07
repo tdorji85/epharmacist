@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables (contains secrets)
+config.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# Uploaded user photos
+views/img/users/*
+!views/img/users/default.jpg
+
+# OS files
+.DS_Store
+Thumbs.db

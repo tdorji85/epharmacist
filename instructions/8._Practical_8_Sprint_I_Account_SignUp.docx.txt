@@ -1,0 +1,648 @@
+SOURCE FILE: 8. Practical 8_Sprint I Account SignUp.docx.pdf
+============================================================
+
+CSF202 Agile Software Engineering Practice​
+ 
+Practical 7 
+ 
+Sprint I: Account SignUp 
+ 
+Prepared by Sonam Wangmo 
+ 
+OVERVIEW & PURPOSE 
+The purpose of this practical is to continue with the sprint I. The practical will cover the basic 
+operations of using and managing projects using jaggle.ai tool and implementing the remaining 
+subtasks of PBI of Account SignUp page.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+1  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+Content 
+ 
+OVERVIEW & PURPOSE​
+1 
+Content​
+2 
+Preparation​
+3 
+Authorization​
+3 
+myProfile Page​
+3 
+Protecting myProfile route​
+5 
+Updating theCurent User: Password [API]​
+22 
+Updating the Current User: Data [API]​
+27 
+Image Uploads Using Multer and saving in the Database: Users​
+30 
+Updating User Data and User Password with Our API​
+33 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Preparation 
+1.​ Run the docker container in background. 
+2.​ We will continue our work in sprint-1-branch. Make sure you are in the same branch 
+before proceeding. 
+ 
+Authorization 
+So far in our authentication implementation, we have logged users in with a correct password. 
+Basically, we have completed the authentication workflow where the JSON web token is created 
+and sent back to the client if the user provides correct credentials. Next, we will implement 
+protected routes. So basically using the created JSON web token in order to give logged in users 
+access to protected routes.  And this is the second step of authentication.  
+ 
+myProfile Page 
+We will work authorization on myProfilePage where users can access the route only when he or 
+she is logged in. Let us now go ahead and create the myProfile.html Page for now. 
+3.​ Create the file inside view with the name given below 
+3  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+4.​ Inside the page, implement the front-end coding as given below. Since you all have the 
+knowledge of html, css and bootstrap, we are not going to explain the details of these 
+coding. Try to understand the coding and implement it.  
+Link to code: https://codepen.io/FullStackGCIT/pen/RwJbqdb  
+Remember that we have performed the basic validation in the html file itself and linked 
+the css to the file that we have.  
+5.​ Next, we will link the myprofilepage.html to the views controller and viewRoutes to 
+display it on the browser. 
+ 
+ 
+6.​ Test the route in the browser. We will implement the actual logic or functionality in the 
+later section. For now just check whether the page is displayed or not.  
+4  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+7.​ Great!! As you can see even if we do not login into the application, we can take the route 
+and access the page. 
+Protecting myProfile route 
+Here, we will work on protecting the route of myProfilepage. Hence we will create protect 
+functionality. 
+8.​Create an async protect function as given below. 
+ 
+9.​ A common practice is to send a token using a http header with the request. We will take 
+a look at how we can set headers in Thunderclient to send them along with the request 
+5  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+and how we can get access to these headers in Express. Check what are the details 
+found in the header by doing console.log(req.headers) in our login middleware created in 
+the authController.js file 
+ 
+ 
+Here, we get all the headers associated with that particular request. Further, you see a 
+bunch of headers that the Thunderclient sends automatically along with the request as 
+shown below. Ex: user-agent: ‘Thunder Client’, host and so on.  
+ 
+10.​
+Now, to send a JSON web token as a header, there is actually a standard for doing it. 
+We should always use a header called authorization, and then the value of that header 
+6  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+should always start with Bearer and then the value of the token. First, let us test it. 
+ 
+You can see the header ‘authorization’ being displayed. Also, Express automatically 
+converts the headers to lowercase but the header values is still the same.  
+11.​Next, we will implement the protect function as we are already clear with the headers of 
+authorization and its value’s standards. We will lay out the steps that we needed in order 
+to implement the protect middleware. 
+7  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+12.​We will start with first task to get the token. Implement and understand the code given. 
+ 
+13.​We can test whether the code works or not as given below. Before that, protect the 
+myProfile route as given in the viewRoutes.js file. 
+8  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Here, authController.protect middleware function is going to run first and if the user is 
+not authenticated then there will be an error. Further the next middleware, 
+viewsController.getProfile will not be executed. By doing this, we effectively protect the 
+resources myprofile from users that are not logged in. 
+14.​Now, take the token from the login methods as given. 
+ 
+15.​
+We will put the token in the authorization header of /me route as given. 
+9  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+16.​Next, we will uncheck the authorization headers and check whether the route can be 
+accessed in absence of token. 
+ 
+Great!! It is working well at this point. However, it is not enough to just send a token with 
+a request as it also needs to be a valid token. Basically a token where no one tried to 
+change the payload. Remember, the payload in our case is always the user id of the user.  
+17.​Next up, we will implement the verification step. We already read the token from the 
+authorization header and then checked if the token actually exists. Now, for the 
+verification step, we verify if someone manipulated the data or if the token has already 
+expired.  
+Do not forget to define promisify function: 
+const { promisify, isNullOrUndefined} = require('util') 
+ 
+10  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Next, call the next middleware after the above code to actually grant access to protected 
+route. 
+11  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+18.​
+Let us check whether the verification is working or not. Go to jwt.io site and take the 
+token of one of your users. 
+12  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+19.​Paste the token in the encoded section: You will get the payload data that we took to 
+generate the token 
+13  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+20.​Once, we get the values of decoded variable, it means that the token is not manipulated 
+and it is a valid one. Next, we will try to manipulate the token by changing the values of 
+id. Then we will take the token as our login authorization header. 
+14  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Take the token and try to access the /me route 
+ 
+15  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+21.​Next, let us test if the user still exist or not. We will login first and take the token of the 
+user to access the /me route. It will be successful because our user exist. 
+ 
+16  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Next, delete the user from the database and try to access the route again: 
+17  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+See, you get the error that we have set in the protect middleware. Great!! 
+22.​Now, let us test the authorization in our front-end page. 
+ 
+We cannot access the page as set in our viewRoutes. Next, we will try to login and 
+check.  
+​
+18  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+Still, we get the error. Right? 😥😥😥 
+19  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+23.​Since our token are stored as a cookie, we can use cookie to get the information whether 
+the user is logged in or not. Hence, we need to add this logic in our protect middleware. 
+ 
+24.​Next, try to re-check the access of /me page. 
+20  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+We still get the error message as we did not parse the cookie. 
+When sending the request we have a lot of information being sent via a header, one of 
+these header fields is COOKIE. i.e, each request made to the server carries the COOKIE 
+data stored by the browser for that particular domain. Once sent, the server needs to 
+parse this cookie data and use it to send the appropriate response. And here’s where the 
+catch lies. 
+Neither node.js’s http interface nor express.js parse the COOKIE field for you. They are 
+extremely minimalistic, and you need to do this by yourself. That is where cookie-parser 
+comes in. It parses the COOKIE header for you and populates req.cookies with an object 
+keyed by the cookie names. 
+25.​Hence, we will install cookie parser and require it in our app.js file 
+ 
+21  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Let us test the route again:  
+ 
+Congratulations!! We can access the route once the user is logged in. 
+Updating the Current User: Password [API] 
+Here, we will work on updating the user password without having the reset process. Just like 
+signup and login, we will implement it in our authController.js file. Understand and implement 
+the code below. 
+26.​Remember that the password update is only for logged-in users but still we need the 
+user to pass in his/her current password. Basically to confirm that the user actually is 
+who he says he is for security measures. For example, if someone would find your 
+computer open and then they will be able to change passwords on the sites that you 
+have currently open without being prompted for a password again. So that would 
+basically log you out of all your existing applications. which would of course be a terrible 
+experience. And, as a security measure, we always need to ask for the current password 
+before updating it.  
+22  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+27.​ Next, to make it work, we need to route it in the userRoutes.js file. We will use 
+router.patch as it is for updating the password.  
+ 
+28.​Let’s now actually go ahead and test this route. 
+23  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+24  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+25  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Congratulations!!. Our password update is working well. Check for incorrect credentials 
+as well[Try it yourself]. 
+ 
+ 
+ 
+ 
+26  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Updating the Current User: Data [API] 
+In this section, we will allow the currently logged in user to manipulate his/her user data. By 
+implementing user updates, we are leaving the domain of authentication and are moving more 
+into real user related stuff.  And instead of using the authentication controller now, let’s 
+implement this updating functionality in the userController.  
+29.​create a middleware updateMe as it is for the currently authenticated user. First step is 
+to give error if the user tries to update the password data. 
+ 
+30.​Next, we will implement routes before implementing the actual functionality in the user 
+routes. 
+ 
+ 
+31.​ Now, we will implement the rest of the functionality for the updateMe handler. We will 
+27  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+use findByIdAndUpdate to update the name and email based on the cookies or the 
+req.body. Understand the code and implement it. 
+ 
+  
+ 
+28  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+32.​So, let’s try that now.  
+  
+Congratulations!!. We are almost done 🙂 We need to tweak our code when we actually 
+connect it with our front-end. 
+ 
+ 
+ 
+ 
+ 
+29  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Image Uploads Using Multer and saving in the Database: Users 
+In this section, we will upload images with the Multer package specifically we will start 
+implementing image upload for user photos.  
+ 
+33.​Initially, install multer package. 
+ 
+34.​We will now configure Multer to our needs. First, giving images a better filename, and 
+then second allowing only image files to be uploaded onto our server.  
+Documentation: https://github.com/expressjs/multer  
+30  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+Inside, updateMe middleware function, modify the given code so that we can also insert 
+the link to the database.  
+31  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+35.​After this, we will link the middleware function in useroutes. 
+32  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+36.​Great! We will now test it in thunderclient.  
+ 
+33  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+Also check the destination folder. 
+ 
+ 
+Updating User Data and User Password with Our API 
+ 
+Just like before, with the login functionality, we’re now going to make an API call from the 
+front-end.  
+37.​Before, creating the js file, update the updateMe middleware with the cookies as we are 
+now going to use cookies to get the information about the user.  
+34  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+35  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+38.​We need to create a new javascript file for that.  Understand the code and implement it. 
+ 
+Inside myprofilepage.html 
+ 
+Inside myprofile.js 
+import { showAlert } from './alert.js' 
+var obj = JSON.parse(document.cookie.substring(6)) 
+ 
+36  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+var el = document.querySelector('.admin-nav') 
+if (obj.role == 'admin') { 
+  el.innerHTML = 
+    '<h5 class="admin-nav__heading">Admin</h5><ul class="side-nav"><a 
+href="#"><svg><use xlink:href="img/icons.svg#icon-users"></use> </svg>Manage 
+users</a></li> <li><a href="#"><svg><use 
+xlink:href="img/icons.svg#icon-star"></use></svg>Manage News</a></li><li><a 
+href="#"><svg><use xlink:href="img/icons.svg#icon-briefcase"></use></svg>Manage 
+E-Services</a></li></ul>' 
+} else if (obj.role == 'sme') { 
+  el.innerHTML = 
+    '<h5 class="admin-nav__heading">Subject Matter Expert</h5><ul 
+class="side-nav"><li><a href="#"><svg><use 
+xlink:href="img/icons.svg#icon-star"></use></svg>Manage News</a></li></ul>' 
+} else if (obj.role == 'pharmacist') { 
+  el.innerHTML = 
+    '<h5 class="admin-nav__heading">Pharmacist</h5><ul class="side-nav"><li><a 
+href="#"><svg><use xlink:href="img/icons.svg#icon-star"></use></svg>Manage 
+E-Services</a></li></ul>' 
+} else { 
+  el.innerHTML = 
+    '<h5 class="admin-nav__heading">User</h5><ul class="side-nav"><a href="#"><svg><use 
+xlink:href="img/icons.svg#icon-users"></use> </svg>Manage Medical Reminder</a></li> 
+<li><a href="#"><svg><use 
+xlink:href="img/icons.svg#icon-briefcase"></use></svg>Manage E-Services</a></li></ul>' 
+} 
+ 
+ 
+var el1 = document.querySelector('.form.form-user-data') 
+el1.innerHTML = 
+  ` <div class="form__group"> <label class="form__label" for="name">Name</label> <input 
+class="form__input" id="name" type="text" value="` + 
+  obj.name.toUpperCase() + 
+  `" required="required" name="name"/></div><div class="form__group ma-bt-md"><label 
+class="form__label" for="email">Email address</label> 
+<input class="form__input" id="email" type="email" value="` + 
+  obj.email + 
+37  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+  `" required="required" name="email"/> 
+</div><div class="form__group form__photo-upload"><img class="form__user-photo" 
+src="../img/users/` + 
+  obj.photo + 
+  `" alt="User photo"/><input class="form__upload" type="file" accept="image/*" id="photo" 
+name="photo"/><label for="photo">Choose new photo</label></div> 
+<div class "form__group right">  <button class="btn btn--small btn--green">Save 
+settings</button></div>` 
+ 
+var el2 = document.querySelector('form.form-user-password') 
+el2.innerHTML = `   <div class="form__group"> 
+                        <label class="form__label" for="password-current">Current password</label> 
+                        <input class="form__input" id="password-current" type="password" 
+placeholder="••••••••" 
+                            required="required" minlength="8" /> 
+                    </div> 
+                    <div class="form__group"> 
+                        <label class="form__label" for="password">New password</label> 
+                        <input class="form__input" id="password" type="password" 
+placeholder="••••••••" 
+                            required="required" minlength="8" /> 
+                    </div> 
+                    <div class="form__group ma-bt-lg"> 
+                        <label class="form__label" for="password-confirm">Confirm 
+password</label> 
+                        <input class="form__input" id="password-confirm" type="password" 
+placeholder="••••••••" 
+                            required="required" minlength="8" /> 
+                    </div> 
+                    <div class="form__group right"> 
+                            <button class="btn btn--small btn--green btn--save-password">Save 
+password</button> 
+                    </div>` 
+ 
+ 
+//Updating settings 
+ 
+38  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+// type is either 'password' or data 
+export const updateSettings = async (data, type) => { 
+    try { 
+      const url = 
+        type === 'password' 
+          ? 'http://localhost:4001/api/v1/users/updateMyPassword' 
+          : 'http://localhost:4001/api/v1/users/updateMe' 
+      const res = await axios({ 
+        method: 'PATCH', 
+        url, 
+        data, 
+      }) 
+      console.log(res.data.status) 
+      if (res.data.status === 'success') { 
+        showAlert('success', 'Data updated successfully!') 
+      } 
+    } catch (err) { 
+      let message = 
+        typeof err.response !== 'undefined' 
+          ? err.response.data.message 
+          : err.message 
+      // showAlert('error', 'Error: Please provide valid email address', message) 
+      showAlert('error', err.response.data.message) 
+    } 
+  } 
+  
+  const userDataForm = document.querySelector('.form.form-user-data') 
+  userDataForm.addEventListener('submit', (e) => { 
+    e.preventDefault() 
+    var obj = JSON.parse(document.cookie.substring(6)) 
+    const form = new FormData() 
+    form.append('name', document.getElementById('name').value) 
+    form.append('email', document.getElementById('email').value) 
+    form.append('photo', document.getElementById('photo').files[0]) 
+    form.append('userId', obj._id) 
+    console.log(form) 
+    updateSettings(form, 'data') 
+39  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+  }) 
+  
+  const userPasswordForm = document.querySelector('form.form-user-password') 
+  userPasswordForm.addEventListener('submit', async (e) => { 
+    e.preventDefault() 
+  
+    document.querySelector('.btn--save-password').textContent = 'Updating...' 
+    const passwordCurrent = document.getElementById('password-current').value 
+    const password = document.getElementById('password').value 
+    const passwordConfirm = document.getElementById('password-confirm').value 
+    await updateSettings( 
+      { passwordCurrent, password, passwordConfirm }, 
+      'password', 
+    ) 
+    document.querySelector('.btn--save-password').textContent = 'Save password' 
+    document.getElementById('password-current').value = '' 
+    document.getElementById('password').value = '' 
+    document.getElementById('password-confirm').value = '' 
+  }) 
+ 
+ 
+Congratulations!! You have completed the exercise. 
+39.​Now, it is time to test your work. Launch your application and you should get something 
+like this. 
+ 
+40  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+ 
+ 
+41  ​
+Practical VII v1.0 
+
+CSF202 Agile Software Engineering Practice​
+ 
+ 
+1.​ As we implement the subtasks of our user stories for the epharmacist project, 
+simultaneously you can work on your subtasks of the user stories defined in sprint I. 
+~ End of Practical ~ 
+42  ​
+Practical VII v1.0 
+
